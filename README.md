@@ -1,7 +1,7 @@
-﻿# 🛡️ VulnPath-AI
+# 🛡️ VulnPath-AI
 
 <p align="center">
-  <img src="assets/logo.png" alt="VulnPath-AI" width="420"/>
+  <img src="assets/logo.png" alt="VulnPath-AI" width="1000"/>
 </p>
 
 [![Python](https://img.shields.io/badge/Python-3.6+-green)](https://www.python.org/)
@@ -16,12 +16,16 @@
 
 - [What is VulnPath-AI?](#what-is-vulnpath-ai)
 - [Scope: what it is and what it is not](#scope-what-it-is-and-what-it-is-not)
+- [Use with AI coding agents](#use-with-ai-coding-agents)
 - [Quick Start](#quick-start)
 - [Usage Examples](#usage-examples)
 - [Supported Focus: Python AI/agent App Risks](#supported-focus-python-aiagent-app-risks)
 - [Reports: Markdown, JSON, SARIF](#reports-markdown-json-sarif)
 - [Safety: Fix Suggestions Only](#safety-fix-suggestions-only)
 - [Testing & Validation](#testing--validation)
+- [CI / SARIF](#ci--sarif)
+- [Custom Rules](#custom-rules)
+- [Apply fixes (optional)](#apply-fixes-optional)
 - [Contributing](#contributing)
 - [License](#license)
 
@@ -52,16 +56,24 @@ Treat every finding as a lead to verify, not a confirmed vulnerability.
 
 ---
 
-## Use with AI coding agents
+## 🤖 Use with AI coding agents
 
-VulnPath-AI is an offline CLI. Coding agents (Cursor, Claude Code, Codex, etc.) can run it locally as a terminal tool — no cloud upload, fix suggestions only.
+VulnPath-AI is an offline CLI. Coding agents (Cursor, Claude Code, Codex, and similar tools) can run it locally from the terminal — no cloud upload, fix suggestions only.
 
 ```bash
 pip install git+https://github.com/zenithVeil/vulnpath-ai.git
 vulnpath-ai path/to/file_or_dir
-# optional SARIF for CI
-python analyze_hybrid.py path/to/code --dir --recursive --format sarif -o results.sarif
+```
 
+Optional SARIF for CI:
+
+```bash
+python analyze_hybrid.py path/to/code --dir --recursive --format sarif -o results.sarif
+```
+
+This is a standalone scanner for AI/agent application code. It is not an MCP server or an IDE plugin.
+
+---
 
 ## 🚀 Quick Start
 
@@ -181,7 +193,6 @@ Results are saved to `test_results.json`.
 
 ---
 
-
 ## 🔁 CI / SARIF
 
 VulnPath-AI can run in CI and upload SARIF for GitHub Code Scanning style results.
@@ -215,6 +226,7 @@ The scan step uses `|| true` so the workflow does not fail the whole CI on findi
 
 VulnPath-AI only reports potential weaknesses with fix suggestions. It does not generate payloads, exploit chains, or instructions for attacking systems. CI findings are leads for a security review, not confirmed vulnerabilities.
 
+---
 
 ## 📋 Custom Rules
 
@@ -251,7 +263,6 @@ Rules with an `id` that already exists in the built-in set are skipped (built-in
 Custom rules must follow the fix-suggestions-only philosophy: include remediation guidance, not payloads or exploit instructions.
 
 ---
-
 
 ## 🔧 Apply fixes (optional)
 
@@ -295,6 +306,7 @@ python analyze_hybrid.py samples/sqli_example.py --apply-fix --yes
 All non-auto-fixable findings still appear in the report with a fix suggestion for manual remediation.
 
 ---
+
 ## 🤝 Contributing
 
 We welcome small, focused contributions:
