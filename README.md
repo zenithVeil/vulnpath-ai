@@ -52,6 +52,17 @@ Treat every finding as a lead to verify, not a confirmed vulnerability.
 
 ---
 
+## Use with AI coding agents
+
+VulnPath-AI is an offline CLI. Coding agents (Cursor, Claude Code, Codex, etc.) can run it locally as a terminal tool — no cloud upload, fix suggestions only.
+
+```bash
+pip install git+https://github.com/zenithVeil/vulnpath-ai.git
+vulnpath-ai path/to/file_or_dir
+# optional SARIF for CI
+python analyze_hybrid.py path/to/code --dir --recursive --format sarif -o results.sarif
+
+
 ## 🚀 Quick Start
 
 ### Install
