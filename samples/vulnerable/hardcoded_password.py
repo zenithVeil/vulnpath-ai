@@ -3,7 +3,7 @@ Synthetic fixtures for scanner demos only — not real credentials.
 """
 
 password = "EXAMPLE_ONLY_not_a_real_password"
-api_key = "sk_test_fake_key_for_fixture_only"
+api_key = "example-only-not-a-real-api-key"
 token = "fake.jwt.token.for.tests.only"
 secret = "example-only-signing-secret-not-real"
 
