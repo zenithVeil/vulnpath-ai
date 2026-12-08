@@ -4,10 +4,10 @@
 const config = {
   databaseUser: 'demo_user_only',
   databasePassword: 'EXAMPLE_ONLY_not_a_real_password',
-  apiKey: 'sk_test_fake_key_for_fixture_only',
-  jwtSecret: 'fake-jwt-secret-for-tests-only',
-  awsAccessKeyId: 'AKIA_EXAMPLE_NOT_REAL_0000',
-  awsSecretAccessKey: 'fake_secret_access_key_for_fixture_only',
+  apiKey: 'example-only-not-a-real-api-key',
+  jwtSecret: 'example-only-jwt-value-for-tests',
+  awsAccessKeyId: 'example-only-access-key-not-real',
+  awsSecretAccessKey: 'example-only-secret-key-not-real',
 };
 
 module.exports = config;
