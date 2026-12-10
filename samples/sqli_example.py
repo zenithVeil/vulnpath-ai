@@ -19,7 +19,7 @@ def login():
     # VULNERABLE: user-controlled values are concatenated directly into SQL.
     query = (
         "SELECT id, username FROM users "
-        f"WHERE username = '{username}' AND password = '{password}'"
+             f"WHERE username = '{username}'"
     )
 
     connection = sqlite3.connect("users.db")
